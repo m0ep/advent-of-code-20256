@@ -8,6 +8,7 @@ import java.util.Iterator;
 
 public class LineIterator implements Iterator<String>{
 	private final BufferedReader reader;
+	private boolean closed = false;
 
 	private String nextLine;
 
@@ -16,11 +17,15 @@ public class LineIterator implements Iterator<String>{
 	}
 
 	private String readNext(){
+		if(closed){
+			return null;
+		}
+
 		try {
 			nextLine = reader.readLine();
 			return nextLine;
 		} catch (IOException e){
-			throw new IllegalStateException("I/O error during read");
+			throw new IllegalStateException("I/O error during read", e);
 		}
 	}
 
@@ -30,6 +35,7 @@ public class LineIterator implements Iterator<String>{
 		if(!hasNext){
 			try {
 				reader.close();
+				closed = true;
 			} catch (IOException e) {
 				throw new IllegalStateException("I/O error during close");
 			}
