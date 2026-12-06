@@ -4,54 +4,48 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
 import java.util.Iterator;
 
 public class LineIterator implements Iterator<String>{
 	private final BufferedReader reader;
 
-	private Reference<String> next;
-	private boolean done = false;
+	private String nextLine;
 
 	public LineIterator(InputStream stream) {
 		this.reader = new BufferedReader(new InputStreamReader(stream));
 	}
 
-	private void readNext(){
-		if(done){
-			return;
-		}
-
+	private String readNext(){
 		try {
-			String value  = reader.readLine();
-			this.next = new WeakReference<>(value);
-			done = null == value;
+			nextLine = reader.readLine();
+			return nextLine;
 		} catch (IOException e){
-			next = new WeakReference<>(null);
-			done = true;
+			throw new IllegalStateException("I/O error during read");
 		}
 	}
 
 	@Override
 	public boolean hasNext(){
-		if(null == next){
-			readNext();
+		boolean hasNext = null != nextLine || null != readNext();
+		if(!hasNext){
+			try {
+				reader.close();
+			} catch (IOException e) {
+				throw new IllegalStateException("I/O error during close");
+			}
 		}
 
-		return !done;
+		return hasNext;
 	}
 
 	@Override
 	public String next() {
-		if(done){
-			throw new IllegalStateException();
-		} else if(null == next){
-			readNext();
+		if(!hasNext()){
+			throw new IllegalStateException("Can't call next on finished stream");
 		}
 
-		String result = null == next ? null : next.get();
-		readNext();
+		String result = nextLine;
+		nextLine = null;
 		return result;
 	}
 }

@@ -1,4 +1,4 @@
-package de.florianm.aoc2026;
+package de.florianm.aoc2026.tests;
 
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;

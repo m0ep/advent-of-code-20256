@@ -1,24 +1,23 @@
-package de.florianm.aoc2026.day01;
+package de.florianm.aoc2026;
 
+import de.florianm.aoc2026.template.Day;
 import de.florianm.aoc2026.utils.LineIterator;
 
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Day01Main {
+public class Day01 implements Day<Long> {
 
 	private final InputStream inputStream;
 
-	public Day01Main(InputStream inputStream) {
+	public Day01(InputStream inputStream) {
 		this.inputStream = inputStream;
 	}
 
-	public long part1() throws IOException {
+	@Override
+	public Long part1() throws Exception {
 		Map<Long, Long> counter = new HashMap<>();
 		LineIterator iter = new LineIterator(inputStream);
 		while (iter.hasNext()){
@@ -37,7 +36,8 @@ public class Day01Main {
 				.orElseThrow();
 	}
 
-	public long part2() throws IOException{
+	@Override
+	public Long part2() throws Exception{
 		Map<Long, Long> counter = new HashMap<>();
 		LineIterator iter = new LineIterator(inputStream);
 		while (iter.hasNext()){
